@@ -77,10 +77,16 @@ header{
    /* background-color: firebrick;*/
 }
 
+/* Thin line between sections, same width as the content */
 .divider{
-    margin: 5px;
-    background-color: #DDDBD4;
-    height: 2px;
+    margin: var(--space-xl) 0 0;
+    background-color: var(--line-divider);
+    height: 1px;
+}
+
+/* Small label under the hero photo */
+.hero .text-label {
+    margin-top: 12px;
 }
 
 #work{
@@ -92,8 +98,26 @@ header{
     gap: var(--space-md)
 }
 
+/* "Selected work" heading */
+#work > h2.text-label {
+    margin: var(--space-xl) 0 var(--space-md);
+}
+
+/* No padding: card photos line up with the hero photo and the buttons */
 .card{
-    padding: var(--space-sm);
+    padding: 0;
+}
+
+.card h3 {
+    margin-top: 12px;
+}
+
+.card .text-muted {
+    margin-top: 4px;
+}
+
+#work > .button {
+    margin-top: var(--space-xl);
 }
 
 .card.horizontal {
@@ -123,6 +147,28 @@ header{
     display: flex;
     align-items: flex-start;
     gap: var(--space-lg);
+    padding-top: var(--space-xl);
+}
+
+#about .text-label {
+    margin-bottom: var(--space-sm);
+}
+
+#about .text-display-m + .text-display-m {
+    margin-top: var(--space-sm);
+}
+
+/* Instagram / Email: the arrow stays next to its word */
+#about .text-nav {
+    display: flex;
+    gap: var(--space-md);
+    margin-top: var(--space-md);
+    word-spacing: normal;
+}
+
+footer {
+    padding-top: var(--space-md);
+    padding-bottom: var(--space-lg);
 }
 footer{
    /* background-color: darkviolet;*/

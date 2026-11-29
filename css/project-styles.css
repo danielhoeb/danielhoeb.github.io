@@ -198,18 +198,24 @@ a:focus-visible {
 
 /* =========================================================
    Gallery
-   3 equal columns, 24px gap.
-   Photo 04 spans 2 columns and 2 rows; 05 + 06 stack beside it.
+   The grid has 6 small columns, 24px gap. A normal photo takes 2 of them,
+   so it looks like 3 photos per row. Building blocks:
+   - normal:    3 portrait photos in a row
+   - --feature: big photo (2/3 width, 2 rows) with 2 --stack photos beside it
+   - --wide:    landscape photo (2/3 width) + 1 normal photo
+   - --pair:    2 portrait photos side by side, half width each
+   - --full:    1 landscape photo across the whole width
    ========================================================= */
 .gallery {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     gap: var(--space-md);
     padding: var(--space-md) var(--space-xl) 0;
 }
 
 .gallery__photo {
     position: relative;
+    grid-column: span 2;
     aspect-ratio: 432 / 656;
     overflow: hidden;
 }
@@ -219,15 +225,24 @@ a:focus-visible {
 }
 
 .gallery__photo--feature {
-    grid-column: span 2;
+    grid-column: span 4;
     grid-row: span 2;
     aspect-ratio: auto; /* height comes from the two stacked photos */
 }
 
-/* Landscape photo across 2 columns, same row height as a portrait */
+/* No size of its own: it stretches to the height of the portrait
+   photo next to it, so both always end on the same line.
+   (Always put a normal photo in the same row as a --wide one.) */
 .gallery__photo--wide {
-    grid-column: span 2;
-    aspect-ratio: 888 / 656;
+    grid-column: span 4;
+    aspect-ratio: auto;
+}
+
+/* Two portraits side by side, half width each.
+   Always use them in twos so the row is full. */
+.gallery__photo--pair {
+    grid-column: span 3;
+    aspect-ratio: 4 / 5;
 }
 
 /* Landscape photo across the full width, same ratio as the hero */
@@ -570,7 +585,8 @@ a:focus-visible {
     }
 
     .gallery__photo--half,
-    .gallery__photo--stack {
+    .gallery__photo--stack,
+    .gallery__photo--pair {
         grid-column: span 1;
         aspect-ratio: 2 / 3;
     }
